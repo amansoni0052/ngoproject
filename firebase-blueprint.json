@@ -1,0 +1,98 @@
+{
+  "entities": {
+    "Message": {
+      "title": "Message",
+      "description": "A message sent via the contact form",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "The sender's name" },
+        "email": { "type": "string", "format": "email", "description": "The sender's email" },
+        "phone": { "type": "string", "description": "The sender's phone number" },
+        "subject": { "type": "string", "description": "The subject of the inquiry" },
+        "message": { "type": "string", "description": "The message content" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the message was sent" }
+      },
+      "required": ["name", "phone", "message", "createdAt"]
+    },
+    "Donation": {
+      "title": "Donation",
+      "description": "A donation record",
+      "type": "object",
+      "properties": {
+        "amount": { "type": "number", "description": "The amount donated in INR" },
+        "donorName": { "type": "string", "description": "Name of the donor" },
+        "donorEmail": { "type": "string", "description": "Email of the donor" },
+        "status": { "type": "string", "enum": ["pending", "succeeded", "failed"], "description": "Status of the payment" },
+        "stripeSessionId": { "type": "string", "description": "The Stripe session ID" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Timestamp of donation" }
+      },
+      "required": ["amount", "status", "createdAt"]
+    },
+    "Admin": {
+      "title": "Admin",
+      "description": "Admin session record",
+      "type": "object",
+      "properties": {
+        "isAdmin": { "type": "boolean" },
+        "secret": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["isAdmin", "secret", "createdAt"]
+    },
+    "Member": {
+      "title": "Member",
+      "description": "A membership application record",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "fatherHusbandName": { "type": "string" },
+        "gender": { "type": "string", "enum": ["Male", "Female"] },
+        "maritalStatus": { "type": "string", "enum": ["Single", "Married", "Other"] },
+        "dob": { "type": "string", "format": "date" },
+        "education": { "type": "string" },
+        "profession": { "type": "string" },
+        "address": { "type": "string" },
+        "bloodGroup": { "type": "string" },
+        "mobile": { "type": "string" },
+        "altMobile": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "membershipOption": { "type": "string", "enum": ["Basic", "Monthly"] },
+        "interests": { 
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "suggestions": { "type": "string" },
+        "agreedToTerms": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "fatherHusbandName", "mobile", "agreedToTerms", "createdAt"]
+    }
+  },
+  "firestore": {
+    "messages": {
+      "schema": "Message",
+      "description": "User inquiries and contact form submissions"
+    },
+    "donations": {
+      "schema": "Donation",
+      "description": "Donation records"
+    },
+    "admins": {
+      "schema": "Admin",
+      "description": "Admin access control collection"
+    },
+    "members": {
+      "schema": "Member",
+      "description": "Membership applications"
+    },
+    "admin_sessions": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "createdAt": { "type": "string", "format": "date-time" }
+        }
+      },
+      "description": "Internal server-side session tracking"
+    }
+  }
+}
