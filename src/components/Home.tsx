@@ -84,9 +84,6 @@ export default function Home() {
               <FileText className="w-4 h-4" />
             </div>
             <div>
-              <h2 className="text-xs sm:text-sm font-black uppercase tracking-wider text-slate-900 leading-tight">
-                Downloads
-              </h2>
               <p className="text-[11px] sm:text-xs text-slate-500 font-medium leading-tight">
                 Our Decade of Service — Official Brochure (PDF)
               </p>
