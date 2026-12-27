@@ -11,7 +11,9 @@ import {
   Utensils,
   TreePine,
   Users,
-  School
+  School,
+  Download,
+  FileText
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { collection, onSnapshot, query, where } from 'firebase/firestore';
@@ -71,6 +73,47 @@ export default function Home() {
 
   return (
     <div className="space-y-0">
+      {/* Compact Top Downloads Section */}
+      <section 
+        aria-label="Downloads" 
+        className="mt-6 bg-gradient-to-r from-red-50/90 via-white to-orange-50/90 border-b border-red-100 shadow-sm relative z-20"
+      >
+        <div className="max-w-7xl mx-auto px-6 py-3 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div className="flex items-center gap-3 text-center sm:text-left">
+            <div className="w-9 h-9 rounded-xl bg-red-500/10 text-red-600 flex items-center justify-center flex-shrink-0">
+              <FileText className="w-4 h-4" />
+            </div>
+            <div>
+              <h2 className="text-xs sm:text-sm font-black uppercase tracking-wider text-slate-900 leading-tight">
+                Downloads
+              </h2>
+              <p className="text-[11px] sm:text-xs text-slate-500 font-medium leading-tight">
+                Our Decade of Service — Official Brochure (PDF)
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2.5 flex-wrap justify-center">
+            <a
+              href="/assets/aistudio/Mangla_Gauri_English_cd969a6d.pdf"
+              download="Mangla_Gauri_Seva_Sansthaan_English.pdf"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-all hover:scale-[1.02] active:scale-95 shadow-sm"
+            >
+              <Download className="w-3.5 h-3.5" />
+              English PDF
+            </a>
+            <a
+              href="/assets/aistudio/Mangla_Gauri_Hindi_5537fbca.pdf"
+              download="Mangla_Gauri_Seva_Sansthaan_Hindi.pdf"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-red-500 hover:bg-red-600 text-white text-xs font-bold transition-all hover:scale-[1.02] active:scale-95 shadow-sm shadow-red-200"
+            >
+              <Download className="w-3.5 h-3.5" />
+              हिंदी PDF
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* Hero Section */}
       <header className="relative w-full min-h-[500px] md:min-h-[580px] bg-slate-950 overflow-hidden flex items-end">
         {/* Background Image Container */}
